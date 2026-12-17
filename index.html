@@ -225,6 +225,8 @@ footer .brand{align-items:center;margin-bottom:10px}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero h1 em{background-image:linear-gradient(90deg,var(--gold),var(--orange) 25%,var(--red2) 45%,var(--orange) 65%,var(--gold) 85%,var(--orange));background-size:250% 100%;animation:flame 5s linear infinite;filter:drop-shadow(0 0 22px rgba(255,90,20,.35))}
 @keyframes flame{to{background-position:-250% 0}}
+/* phones: no sparks, and "Big flavor." keeps its fire colors without the moving shimmer */
+@media (max-width:860px){#embers{display:none}.hero h1 em{animation:none;background-position:0 0;background-size:100% 100%;background-image:linear-gradient(90deg,var(--gold),var(--orange) 55%,var(--red2))}}
 @media (prefers-reduced-motion:reduce){.hero-img,.hero::after,.hero h1 em{animation:none!important}.hero .rise{animation:none!important;opacity:1;transform:none}#embers{display:none}}
 </style>
 </head>
@@ -657,7 +659,7 @@ loadAll().then(d => {
 
 /* ---- rising embers in the hero ---- */
 (function () {
-  const c = document.getElementById("embers"); if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("embers"); if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 860px)").matches) return;   // no sparks on phones
   const ctx = c.getContext("2d"), hero = c.parentElement; let W, H, dpr, parts = [], running = true, t0 = performance.now();
   const N = () => Math.round(Math.min(90, W / 14));
   function size() { dpr = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
