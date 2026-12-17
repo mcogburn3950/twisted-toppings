@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twisted Toppings Fire Pizza · Erie, PA</title>
+<meta name="description" content="Twisted Toppings Fire Pizza in Erie, PA — fire pizza, flatbreads, hoagies, panuzzos, wings and more. Call (814) 520-5485.">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- Link preview when the site is shared on Facebook, in texts, etc.
+     og:image needs the full web address, so add it once the site is live, e.g.
+     <meta property="og:image" content="https://www.YOURDOMAIN.com/images/hero-fire-oven.jpg"> -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twisted Toppings Fire Pizza">
+<meta property="og:title" content="Twisted Toppings Fire Pizza · Erie, PA">
+<meta property="og:description" content="Wood-fired pizza, flatbreads, hoagies, wings and more in Erie, PA.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   GOOGLE SHEET CONNECTION  (set up once — see README.md)
+   ---------------------------------------------------------------------
+   FAST way (changes show in seconds):
+     In the Google Sheet click Share > General access > "Anyone with the
+     link" > Viewer. Copy the address from the browser's address bar
+     (it looks like https://docs.google.com/spreadsheets/d/LONG-ID/edit...)
+     and paste it below. That's it — the tabs are found by their names.
+   SLOW way (Publish to web, ~5 minute delay) also still works: paste the
+     published link and fill in TAB_GIDS below.
+   Leave SHEET_URL empty to use the built-in info at the bottom of this file.
+   ===================================================================== */
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/1DPRl8nDsRH0MQ6WmIeqZ8eM-G60jFRMfAY6v_0MJtHg/edit?usp=sharing";
+const TAB_NAMES = { info: "Info", hours: "Hours", menu: "Menu", specials: "Specials", gallery: "Gallery", closed: "Closed Days" };
+const TAB_GIDS = {            // only needed for a "Publish to web" link
+  info:     2080565117,
+  hours:    1007042265,
+  menu:     1786364708,
+  specials: 539193132,
+  gallery:  843841162
+};
+</script>
+<style>
+:root{
+  --bg:#0d0b0a; --bg2:#151211; --card:#1b1715; --line:#2d2623;
+  --text:#f6f1ec; --muted:#b4a9a1; --red:#e3241b; --red2:#ff3b2f;
+  --orange:#ff7a1a; --gold:#ffc23d;
+  --display:"Bebas Neue",Impact,"Arial Narrow Bold","Franklin Gothic Medium",sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --radius:14px; --max:1180px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body.loading #specials,body.loading #menu,body.loading #gallery,body.loading #visit,body.loading footer{visibility:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.35em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s,border-color .15s;cursor:pointer;font-size:1rem;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-fire{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:0 8px 24px -8px rgba(255,80,20,.6)}
+.btn-ghost{border-color:#4a3f3a;color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--orange)}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+
+/* banner + header */
+#banner{background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:.92rem;padding:.55em 1em}
+#banner[hidden]{display:none}
+header{position:sticky;top:0;z-index:50;background:rgba(13,11,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:.9}
+.brand b{font-family:var(--display);font-weight:400;font-size:1.75rem;letter-spacing:.04em}
+.brand b span{color:var(--red2)}
+.brand img.logo{height:50px;width:auto;display:block}
+.brand.has-logo b,.brand.has-logo small{display:none}
+footer .brand img.logo{height:84px}
+.brand small{font-family:var(--display);font-size:.95rem;letter-spacing:.18em;background:linear-gradient(90deg,var(--gold),var(--orange),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:600;color:var(--muted);font-size:.95rem}
+.links a:hover{color:var(--text)}
+.links .btn{color:#fff;padding:.6em 1.1em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 72px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 70% at 85% 110%,rgba(255,90,20,.55),transparent 60%),
+  radial-gradient(45% 55% at 60% 120%,rgba(227,36,27,.6),transparent 65%),
+  radial-gradient(35% 40% at 100% 60%,rgba(255,194,61,.18),transparent 70%),var(--bg)}
+.hero-img{position:absolute;inset:0 0 0 30%;z-index:-1;background-size:cover;background-position:center 60%;opacity:.8;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+@media (max-width:860px){.hero-img{inset:0;opacity:.3;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}}
+.eyebrow{display:inline-flex;align-items:center;gap:.6em;font-weight:600;font-size:.88rem;padding:.45em .95em;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#777}
+.open .dot{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.closed .dot{background:var(--red2)}
+.hero h1{font-size:clamp(3.4rem,11vw,8.2rem);margin:22px 0 10px;max-width:11ch}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--orange) 45%,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:clamp(1.05rem,2.2vw,1.25rem);color:#d9cfc8;max-width:44ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(2.6rem,6vw,4rem)}
+.sec-head h2 span{color:var(--red2)}
+.sec-head p{margin:0;color:var(--muted)}
+.sec-head .aside{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+/* specials */
+.specials{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.special{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.special .pic{background:#000;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.special .pic img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .4s}
+.special:hover .pic img{transform:scale(1.04)}
+.special .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.special h3{font-size:2rem}
+.special .price{font-family:var(--display);font-size:2.4rem;color:var(--gold);line-height:1}
+.special p{margin:0;color:#d9cfc8}
+.pill{align-self:flex-start;margin-top:auto;font-size:.82rem;font-weight:700;padding:.4em .8em;border-radius:8px;background:rgba(227,36,27,.15);color:#ff8a80;border:1px solid rgba(227,36,27,.35)}
+
+/* menu */
+.chipbar{position:sticky;top:64px;z-index:20;margin:0 -20px 18px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 18px -10px rgba(0,0,0,.9)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips{scroll-snap-type:x proximity;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  --fl:0px;--fr:56px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.chips.at-start{--fl:0px}.chips:not(.at-start){--fl:40px}.chips.at-end{--fr:0px}
+.chip{scroll-snap-align:start}
+@media (min-width:861px){.chipbar{display:none}.menu{margin-top:4px}}
+.chip{flex:none;padding:.5em 1em;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem}
+.chip:hover,.chip.on{color:#fff;border-color:var(--red);background:var(--red)}
+.menu{columns:2 420px;column-gap:28px}
+.cat{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 10px;margin:0 0 28px;scroll-margin-top:140px}
+.cat h3{font-size:2.3rem;color:var(--red2)}
+.cat .note{color:var(--muted);font-size:.92rem;margin:4px 0 6px;font-style:italic}
+.item{padding:13px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.row{display:flex;align-items:baseline;gap:10px}
+.row .name{font-weight:700;font-size:1.05rem}
+.row .fill{flex:1;border-bottom:1px dotted #4a3f3a;transform:translateY(-4px);min-width:16px}
+.row .amt{font-weight:700;color:var(--gold);white-space:nowrap;text-align:right}
+.sizehead{display:flex;justify-content:flex-end;margin:10px 0 -6px;color:var(--muted);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.sizehead span,.amts:not(.stack) span{width:5.4rem;text-align:center}
+.sizehead span{color:var(--text);font-size:.85rem;letter-spacing:.04em}
+.amts{display:flex;font-weight:700;color:var(--gold);white-space:nowrap}
+.amts.stack{flex-direction:column;align-items:flex-end;line-height:1.35}
+.amts small{color:var(--muted);font-weight:600;font-size:.8em}
+.tag{display:inline-block;margin-left:8px;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:.25em .55em;border-radius:6px;vertical-align:3px;line-height:1.2;background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.tag.new{background:var(--gold);color:#1a1200;border-color:transparent}
+.tag.spicy,.tag.hot{background:var(--red);color:#fff;border-color:transparent}
+.tag.popular,.tag.favorite,.tag.bestseller{background:var(--orange);color:#1a0a00;border-color:transparent}
+.closures{list-style:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(227,36,27,.12);border:1px solid rgba(227,36,27,.35);color:#ffb3ad;font-weight:600;font-size:.93rem;display:grid;gap:4px}
+.item .desc{color:var(--muted);font-size:.93rem;margin-top:2px}
+.menu-foot{margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* gallery */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/3;position:relative;cursor:zoom-in}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:.88rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1000px);max-height:92vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.88)}
+dialog.lb img{max-height:86vh;width:auto;margin:auto;border-radius:10px}
+dialog.lb p{color:#fff;text-align:center;margin:10px 0 0}
+dialog.lb button{position:fixed;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.6rem;cursor:pointer}
+
+/* visit */
+.visit{display:grid;gap:24px;grid-template-columns:1fr 1.3fr}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.box h3{font-size:1.9rem;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:#d9cfc8}
+.hours tr.today td{color:var(--gold);font-weight:700}
+.hours tr.off td:last-child{color:var(--muted)}
+.contact{display:grid;gap:14px;margin-top:22px}
+.contact a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;font-weight:600}
+.contact a span small{display:block;color:var(--muted);font-weight:500}
+.contact svg{width:22px;height:22px;flex:none;color:var(--orange);margin-top:2px}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:grayscale(.3) contrast(1.05)}
+
+footer{padding:36px 0 110px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+footer .brand{align-items:center;margin-bottom:10px}
+
+/* mobile action bar */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,11,10,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.actionbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.8rem;background:var(--card);border:1px solid var(--line)}
+.actionbar a.main{background:linear-gradient(135deg,var(--red),var(--orange));border-color:transparent}
+.actionbar svg{width:22px;height:22px}
+
+@media (max-width:860px){
+  .links a:not(.btn){display:none}
+  .visit{grid-template-columns:1fr}
+  .actionbar{display:grid}
+  section{padding:56px 0}
+  .hero{padding:56px 0 52px}
+  .menu{columns:1}
+  .brand b{font-size:1.45rem;white-space:nowrap}
+  .brand img.logo{height:44px}
+  .links .btn span{display:none}
+  .links .btn{padding:.7em}
+  .chip{padding:.45em .85em;font-size:.85rem}
+  .sizehead span,.amts:not(.stack) span{width:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- fire intro ---- */
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 100%,rgba(255,110,20,.45),rgba(227,36,27,.18) 45%,transparent 70%);
+  animation:heat 3.2s ease-in-out infinite alternate}
+@keyframes heat{0%{opacity:.55;transform:scaleY(.92)}40%{opacity:.85}70%{opacity:.6;transform:scaleY(1.04)}100%{opacity:.9;transform:scaleY(1)}}
+.hero-img{animation:ignite 1.6s cubic-bezier(.2,.7,.2,1) both,flicker 4s 1.6s steps(1) infinite}
+@keyframes ignite{0%{filter:brightness(0) saturate(1.6);transform:scale(1.08)}45%{filter:brightness(1.5) saturate(1.4)}60%{filter:brightness(.8)}75%{filter:brightness(1.25)}100%{filter:brightness(1) saturate(1);transform:scale(1)}}
+@keyframes flicker{0%{filter:brightness(1)}12%{filter:brightness(1.08)}19%{filter:brightness(.95)}33%{filter:brightness(1.1)}48%{filter:brightness(.97)}61%{filter:brightness(1.06)}77%{filter:brightness(.93)}88%{filter:brightness(1.04)}}
+.hero .rise{opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1 em{background-image:linear-gradient(90deg,var(--gold),var(--orange) 25%,var(--red2) 45%,var(--orange) 65%,var(--gold) 85%,var(--orange));background-size:250% 100%;animation:flame 5s linear infinite;filter:drop-shadow(0 0 22px rgba(255,90,20,.35))}
+@keyframes flame{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){.hero-img,.hero::after,.hero h1 em{animation:none!important}.hero .rise{animation:none!important;opacity:1;transform:none}#embers{display:none}}
+</style>
+</head>
+<body>
+
+<div id="banner" hidden></div>
+
+<header>
+  <nav class="wrap nav">
+    <a class="brand" href="#top"><b data-f="nameHtml"></b><small data-f="tagline"></small></a>
+    <div class="links">
+      <a href="#specials" id="nav-specials">Specials</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery" id="nav-gallery">Photos</a>
+      <a href="#visit">Hours &amp; Location</a>
+      <a class="btn btn-fire" data-href="tel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-f="phone"></span></a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-img" id="hero-img"></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow rise" style="animation-delay:.5s" id="status"><i class="dot"></i><span>Checking hours…</span></span>
+      <h1 id="headline" class="rise" style="animation-delay:.75s"></h1>
+      <p class="lede" id="notice" hidden>We couldn't load our menu just now. Please refresh the page in a moment.</p>
+      <p class="lede rise" style="animation-delay:1.05s" data-f="about"></p>
+      <div class="cta rise" style="animation-delay:1.25s">
+        <a class="btn btn-fire" data-href="order"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span id="order-label">Call to order</span></a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+        <a class="btn btn-ghost" data-href="directions" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="specials" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-title="specials title"></h2><div class="aside"><p data-text="specials subtitle"></p><a class="btn btn-ghost" data-href="sms" id="specials-text" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>Text us your party order</a></div></div>
+      <div class="specials" id="specials-list"></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-title="menu title"></h2><p data-text="menu subtitle"></p></div>
+      <div class="chipbar"><div class="chips" id="chips"></div></div>
+      <div class="menu" id="menu-list"></div>
+      <div class="menu-foot" id="menu-foot"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-title="gallery title"></h2><p data-text="gallery subtitle"></p></div>
+      <div class="gallery" id="gallery-list"></div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-title="visit title"></h2></div>
+      <div class="visit">
+        <div class="box">
+          <h3>Hours</h3>
+          <table class="hours" id="hours"></table>
+          <ul class="closures" id="closures" hidden></ul>
+          <div class="contact">
+            <a data-href="tel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><span data-f="phone"></span><small data-text="phone note"></small></span></a>
+            <a data-href="directions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span><span data-f="address"></span><small>Get directions</small></span></a>
+            <a data-href="sms" id="sms"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg><span>Text us<small data-text="text note"></small></span></a>
+            <a data-href="facebook" target="_blank" rel="noopener" id="fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.6L17 8z"/></svg><span>Follow us on Facebook<small data-text="facebook note"></small></span></a>
+            <a data-href="review" target="_blank" rel="noopener" id="review"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span>Leave us a review<small data-text="review note"></small></span></a>
+          </div>
+        </div>
+        <div class="map" id="map"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><b data-f="nameHtml"></b><small data-f="tagline"></small></div>
+    <div><span data-f="address"></span> · <span data-f="phone"></span></div>
+    <div style="margin-top:6px">© <span id="yr"></span> <span data-f="name"></span><span id="foot-review"> · <a data-href="review" target="_blank" rel="noopener" style="color:var(--gold)">★ Leave us a review</a></span></div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="main" data-href="order"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span id="bar-order">Call</span></a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>Menu</a>
+  <a data-href="directions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>Directions</a>
+</nav>
+
+<dialog class="lb" id="lb"><button aria-label="Close" onclick="this.parentNode.close()">×</button><img alt=""><p></p></dialog>
+
+<script>
+/* All of the site's content (name, menu, hours, specials, photos, links)
+   comes from the Google Sheet. Nothing is typed into this file.
+   The last version that loaded is kept in each visitor's browser, so a
+   brief Google hiccup doesn't blank the page for returning visitors. */
+const TABS = ["info", "hours", "menu", "specials", "gallery"];
+const CACHE_KEY = "tt-sheet-cache";
+
+/* ============================ the engine ============================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const yes = v => !/^(no|n|hide|hidden|false|0|off)$/i.test(String(v || "").trim());
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+function toObjects(rows) {
+  const head = (rows[0] || []).map(h => h.trim().toLowerCase());
+  return rows.slice(1).filter(r => r.some(c => String(c).trim() !== ""))
+    .map(r => Object.fromEntries(head.map((h, i) => [h, String(r[i] ?? "").trim()])));
+}
+/* Photos can be a file in the website's images folder, any web address, or a
+   Google Drive share link. Google has several ways of serving a Drive photo, so
+   each one is tried in turn until one loads. */
+function imgSources(u) {
+  u = String(u || "").trim(); if (!u) return [];
+  const m = u.match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/);
+  if (!m) return [u];
+  const id = m[1];
+  return [`https://lh3.googleusercontent.com/d/${id}=w1600`, `https://drive.google.com/thumbnail?id=${id}&sz=w1600`, `https://drive.google.com/uc?export=view&id=${id}`];
+}
+const imgURL = u => imgSources(u)[0] || "";
+function setSrc(img, u) {
+  const list = imgSources(u); let i = 0;
+  img.onerror = () => { if (++i < list.length) img.src = list[i]; else console.warn("Couldn't load photo:", u); };
+  img.src = list[0] || "";
+}
+function firstWorking(u) {
+  const list = imgSources(u);
+  return new Promise(done => { let i = 0; const t = new Image();
+    t.onload = () => done(list[i]); t.onerror = () => (++i < list.length ? (t.src = list[i]) : done(""));
+    if (list.length) t.src = list[0]; else done(""); });
+}
+function safeLink(u) { u = String(u || "").trim(); return /^(https?:|tel:|mailto:|images\/|\.\/|#)/i.test(u) ? u : (u ? "https://" + u : ""); }
+
+async function loadTab(name) {
+  if (!SHEET_URL) return null;
+  const id = (SHEET_URL.match(/\/spreadsheets\/d\/([\w-]{20,})/) || [])[1];
+  const url = id
+    ? `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(TAB_NAMES[name])}&t=${Date.now()}`
+    : `${SHEET_URL.split("?")[0].replace(/\/pubhtml$/, "/pub")}?gid=${TAB_GIDS[name]}&single=true&output=csv&t=${Date.now()}`;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(name + " " + res.status);
+  const text = await res.text();
+  if (/^\s*</.test(text)) throw new Error(name + " not published as CSV");
+  const rows = parseCSV(text), first = { info: "setting", hours: "day", menu: "category", specials: "title", gallery: "image", closed: "date" }[name];
+  if (String((rows[0] || [])[0] || "").trim().toLowerCase() !== first) throw new Error(`the "${name}" tab number in TAB_GIDS points at the wrong tab`);
+  return rows;
+}
+async function loadAll() {
+  if (!SHEET_URL) { console.warn("SHEET_URL is empty: paste the Google Sheet link at the top of index.html"); return null; }
+  try {
+    const out = {};
+    await Promise.all(TABS.map(async k => { out[k] = await loadTab(k); }));
+    // optional tab: if "Closed Days" doesn't exist yet, there are simply no closures
+    try { out.closed = (TAB_GIDS.closed !== undefined || /\/spreadsheets\/d\/(?!e\/)/.test(SHEET_URL)) ? await loadTab("closed") : []; } catch { out.closed = []; }
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(out)); } catch {}
+    return out;
+  } catch (e) {
+    console.warn("Couldn't load the Google Sheet:", e.message);
+    try { const saved = JSON.parse(localStorage.getItem(CACHE_KEY)); if (saved) { console.warn("Showing the last version of the sheet this browser loaded."); return saved; } } catch {}
+    return null;
+  }
+}
+
+/* ---------- hours / open now ---------- */
+const DAYS = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+function mins(t) {
+  const m = String(t).trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)?$/);
+  if (!m) return null; let h = +m[1]; const mm = +(m[2] || 0);
+  if (m[3]) { const pm = m[3][0] === "p"; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; }
+  return h * 60 + mm;
+}
+function fmt(t) { const v = mins(t); if (v == null) return t; let h = Math.floor(v / 60) % 24, m = v % 60; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; }
+function nowIn(tz) {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { day: DAYS.indexOf(p.weekday.toLowerCase()), min: (+p.hour % 24) * 60 + +p.minute, key: +p.year * 10000 + +p.month * 100 + +p.day };
+  } catch { const d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes(), key: d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() }; }
+}
+/* Dates typed in the sheet: 12/25/2026, 12/25, 2026-12-25, Dec 25, December 25, 2026 ... -> 20261225 */
+const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+function dateKey(v, year) {
+  v = String(v || "").trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/, "$1"); let y, m, d, x;
+  if ((x = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [y, m, d] = [+x[1], +x[2], +x[3]];
+  else if ((x = v.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/))) [m, d, y] = [+x[1], +x[2], x[3] ? +x[3] : 0];
+  else if ((x = v.match(/^(?:[a-z]+,?\s+)?([a-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s*(\d{4})?$/)) && MONTHS.includes(x[1])) [m, d, y] = [MONTHS.indexOf(x[1]) + 1, +x[2], x[3] ? +x[3] : 0];
+  else return null;
+  if (y && y < 100) y += 2000;
+  if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  return { key: (y || year) * 10000 + m * 100 + d, hasYear: !!y };
+}
+const keyDate = k => new Date(Date.UTC(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100));
+const addDays = (k, n) => { const d = keyDate(k); d.setUTCDate(d.getUTCDate() + n); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
+const keyLabel = k => keyDate(k).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+/* Holidays picked by name in the sheet. The date is worked out for each year. */
+const nthWeekday = (y, m, dow, n) => { const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); return y * 10000 + m * 100 + (1 + (dow - first + 7) % 7 + (n - 1) * 7); };
+const lastWeekday = (y, m, dow) => { const last = new Date(Date.UTC(y, m, 0)); const d = last.getUTCDate() - (last.getUTCDay() - dow + 7) % 7; return y * 10000 + m * 100 + d; };
+function easter(y) {   // Anonymous Gregorian algorithm
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return y * 10000 + month * 100 + day;
+}
+const HOLIDAYS = {
+  "new year's day": y => y * 10000 + 101,
+  "easter sunday": easter,
+  "mother's day": y => nthWeekday(y, 5, 0, 2),
+  "memorial day": y => lastWeekday(y, 5, 1),
+  "father's day": y => nthWeekday(y, 6, 0, 3),
+  "independence day": y => y * 10000 + 704,
+  "labor day": y => nthWeekday(y, 9, 1, 1),
+  "halloween": y => y * 10000 + 1031,
+  "thanksgiving": y => nthWeekday(y, 11, 4, 4),
+  "christmas eve": y => y * 10000 + 1224,
+  "christmas day": y => y * 10000 + 1225,
+  "new year's eve": y => y * 10000 + 1231
+};
+const holidayName = h => String(h || "").trim().toLowerCase().replace(/[’`]/g, "'").replace(/^4th of july$|^july 4(th)?$/, "independence day").replace(/^christmas$/, "christmas day").replace(/^easter$/, "easter sunday");
+const saysClosed = r => /^closed\b/i.test(r || "");
+const closedLine = r => r ? (saysClosed(r) ? r : "Closed · " + r) : "Closed";
+function closedDays(rows, today) {
+  const map = {}, y = Math.floor(today / 10000);
+  toObjects(rows || []).forEach(r => {
+    const h = holidayName(r.holiday);
+    if (h && HOLIDAYS[h]) {   // repeats every year: this year's and next year's date
+      [y, y + 1].forEach(yy => { map[HOLIDAYS[h](yy)] = r.reason || r.holiday.trim(); });
+      return;
+    }
+    const d = dateKey(r.date, y); if (!d) return;
+    let k = d.key; if (!d.hasYear && k < addDays(today, -31)) k += 10000;   // "Jan 1" typed in December means next year
+    map[k] = r.reason || "";
+  });
+  return map;
+}
+function renderHours(rows, tz, closedRows) {
+  const list = toObjects(rows).map(r => ({ day: DAYS.indexOf((r.day || "").toLowerCase()), name: r.day, open: r.open, close: r.close }))
+    .filter(r => r.day >= 0);
+  const now = nowIn(tz), t = $("#hours"); t.replaceChildren();
+  const closed = closedDays(closedRows, now.key), closedToday = now.key in closed;
+  const byDay = {}; list.forEach(r => byDay[r.day] = r);
+  list.forEach(r => {
+    const tr = el("tr"); const dayOff = mins(r.open) == null || mins(r.close) == null;
+    const shut = dayOff || (r.day === now.day && closedToday);
+    if (r.day === now.day) tr.classList.add("today"); if (shut) tr.classList.add("off");
+    tr.append(el("td", "", r.name), el("td", "", r.day === now.day && closedToday ? (saysClosed(closed[now.key]) ? closed[now.key] : `Closed today${closed[now.key] ? " · " + closed[now.key] : ""}`) : dayOff ? (r.open || "Closed") : `${fmt(r.open)} – ${fmt(r.close)}`));
+    t.append(tr);
+  });
+  // upcoming closures (next 3 weeks)
+  const up = $("#closures"); up.replaceChildren();
+  Object.keys(closed).map(Number).filter(k => k >= now.key && k <= addDays(now.key, 21)).sort().forEach(k => {
+    up.append(el("li", "", `${k === now.key ? "Today" : keyLabel(k)}: ${closedLine(closed[k])}`));
+  });
+  up.hidden = !up.children.length;
+  // open-now status
+  const s = $("#status"), label = s.querySelector("span");
+  const span = r => { const o = mins(r.open), c = mins(r.close); return o == null || c == null ? null : [o, c <= o ? c + 1440 : c]; };
+  let msg = "", open = false;
+  const today = byDay[now.day], yest = byDay[(now.day + 6) % 7];
+  const ty = yest && !(addDays(now.key, -1) in closed) && span(yest), tt = today && !closedToday && span(today);
+  if (ty && now.min + 1440 < ty[1]) { open = true; msg = `Open now · until ${fmt(yest.close)}`; }
+  else if (tt && now.min >= tt[0] && now.min < tt[1]) { open = true; msg = `Open now · until ${fmt(today.close)}`; }
+  else if (tt && now.min < tt[0]) msg = `Closed · opens today at ${fmt(today.open)}`;
+  else {
+    const why = closedToday ? (saysClosed(closed[now.key]) ? closed[now.key] : `Closed today${closed[now.key] ? " for " + closed[now.key] : ""}`) : "Closed";
+    msg = why;
+    for (let i = 1; i <= 21; i++) {
+      const k = addDays(now.key, i), r = byDay[(now.day + i) % 7];
+      if (r && span(r) && !(k in closed)) { msg = `${why} · opens ${i === 1 ? "tomorrow" : i < 7 ? r.name : keyLabel(k)} at ${fmt(r.open)}`; break; }
+    }
+  }
+  s.className = "eyebrow " + (msg ? (open ? "open" : "closed") : ""); label.textContent = msg || "See our hours below";
+}
+
+/* Splits "7\" $8.99 | 15\" $16.99" (also · or •) into sizes. */
+function sizes(p) {
+  const parts = String(p || "").split(/\s*[|·•]\s*/).filter(Boolean); if (parts.length < 2) return null;
+  const out = parts.map(x => { const m = x.match(/^(.*?)\s*(\$?\s?\d[\d.,]*)\s*$/); return m ? { label: m[1].trim(), amt: m[2].replace(/\s/g, "") } : null; });
+  return out.every(Boolean) ? out : null;
+}
+
+/* ---------- render ---------- */
+function render(data) {
+  const info = {}; toObjects(data.info).forEach(r => { if (r.setting) info[r.setting.toLowerCase()] = r.value || ""; });
+  const name = info["business name"] || "";
+  const phone = info["phone"] || "", tel = "tel:" + phone.replace(/[^\d+]/g, "");
+  const address = info["address"] || "";
+  const order = safeLink(info["order link"]);
+  document.title = `${name}${info.tagline ? " " + info.tagline : ""}${address ? " · " + address.split(",").slice(-2, -1)[0].trim() : ""}`;
+
+  // name with second word highlighted
+  $$('[data-f="nameHtml"]').forEach(b => { const w = name.toUpperCase().split(" ").filter(Boolean); if (!w.length) return b.replaceChildren(); b.replaceChildren(w[0] + (w.length > 1 ? " " : "")); if (w.length > 1) b.append(el("span", "", w.slice(1).join(" "))); });
+  // logo from the sheet's "Logo" row replaces the text name in the header and footer
+  const logo = info.logo || "";
+  $$(".brand").forEach(b => {
+    let img = b.querySelector("img.logo");
+    if (logo) { if (!img) { img = el("img", "logo"); b.prepend(img); } setSrc(img, logo); img.alt = name; b.classList.add("has-logo"); }
+    else { if (img) img.remove(); b.classList.remove("has-logo"); }
+  });
+  // section titles and short notes come from the Info tab; an empty cell hides them
+  $$("[data-title]").forEach(h => {
+    const w = (info[h.dataset.title] || "").trim().split(/\s+/).filter(Boolean);
+    h.replaceChildren(w.length > 1 ? w.slice(0, -1).join(" ") + " " : ""); if (w.length) h.append(el("span", "", w[w.length - 1]));
+    h.hidden = !w.length;
+  });
+  $$("[data-text]").forEach(e => { const v = (info[e.dataset.text] || "").trim(); e.textContent = v; e.hidden = !v; });
+  const fields = { name, tagline: (info.tagline || "").toUpperCase(), phone, address, about: info.about || "" };
+  $$("[data-f]").forEach(e => { const k = e.dataset.f; if (k in fields) e.textContent = fields[k]; });
+
+  const links = { tel, order: order || tel, directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`, facebook: safeLink(info["facebook link"]), review: safeLink(info["review link"]),
+    sms: (info["text number"] || "").replace(/[^\d+]/g, "") ? "sms:" + info["text number"].replace(/[^\d+]/g, "") : "" };
+  $$("[data-href]").forEach(a => { const u = links[a.dataset.href]; if (u) a.href = u; });
+  if (order) { $("#order-label").textContent = "Order online"; $("#bar-order").textContent = "Order"; $$('[data-href="order"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; }); }
+  $("#fb").hidden = !links.facebook; $("#sms").hidden = !links.sms; $("#specials-text").hidden = !links.sms; $("#review").hidden = !links.review; $("#foot-review").hidden = !links.review;
+
+  // headline: last two words get the fire gradient
+  const hl = (info.headline || "").trim(), h1 = $("#headline");
+  if (hl) { const parts = hl.split(/(?<=[.!?])\s+/); h1.replaceChildren(parts.length > 1 ? parts.slice(0, -1).join(" ") + " " : ""); h1.append(el("em", "", parts[parts.length - 1])); }
+  $("#hero-img").style.backgroundImage = "";
+  firstWorking(info["hero image"]).then(src => { if (src) $("#hero-img").style.backgroundImage = `url("${src}")`; });
+  const banner = $("#banner"); banner.textContent = info.banner || ""; banner.hidden = !info.banner;
+  $("#map").replaceChildren(); if (address) { const f = el("iframe"); f.loading = "lazy"; f.title = "Map"; f.referrerPolicy = "no-referrer-when-downgrade"; f.src = `https://www.google.com/maps?q=${encodeURIComponent(name + ", " + address)}&output=embed`; $("#map").append(f); }
+
+  const tz = info["time zone"] || "America/New_York", today = nowIn(tz).key;
+  renderHours(data.hours, tz, data.closed);
+
+  // specials
+  const inDates = r => { const y = Math.floor(today / 10000), a = dateKey(r.start, y), b = dateKey(r.end, y);
+    return (!a || a.key <= today) && (!b || b.key >= today); };
+  const sp = toObjects(data.specials).filter(r => r.title && yes(r.show) && inDates(r)), spl = $("#specials-list"); spl.replaceChildren();
+  sp.forEach(r => {
+    const c = el("article", "special");
+    if (r.image) { const p = el("div", "pic"), i = el("img"); setSrc(i, r.image); i.alt = r.title; i.loading = "lazy"; p.append(i); p.onclick = () => zoom(r.image, r.title); c.append(p); }
+    const b = el("div", "body"); b.append(el("h3", "", r.title));
+    if (r.price) b.append(el("div", "price", r.price));
+    if (r.details) b.append(el("p", "", r.details));
+    if (r.note) b.append(el("span", "pill", r.note));
+    c.append(b); spl.append(c);
+  });
+  $("#specials").hidden = !sp.length; $("#nav-specials").hidden = !sp.length;
+
+  // menu
+  const cats = new Map();
+  toObjects(data.menu).filter(r => r.category && yes(r.show)).forEach(r => {
+    if (!cats.has(r.category)) cats.set(r.category, { note: "", items: [] });
+    const c = cats.get(r.category);
+    if (!r.item) c.note = [c.note, r.description].filter(Boolean).join(" "); else c.items.push(r);
+  });
+  const ml = $("#menu-list"), chips = $("#chips"); ml.replaceChildren(); chips.replaceChildren();
+  let n = 0;
+  cats.forEach((c, cat) => {
+    const id = "cat-" + (n++);
+    const box = el("div", "cat"); box.id = id; box.append(el("h3", "", cat));
+    if (c.note) box.append(el("p", "note", c.note));
+    // prices like  7" $8.99 | 15" $16.99  become size columns
+    const parsed = c.items.map(it => sizes(it.price)), key = p => p && p.map(x => x.label).join("|");
+    const table = c.items.length > 0 && parsed.every(p => p && key(p) === key(parsed[0])) && key(parsed[0]).replace(/\|/g, "") !== "";
+    if (table) { const h = el("div", "sizehead"); parsed[0].forEach(x => h.append(el("span", "", x.label))); box.append(h); }
+    c.items.forEach((it, i) => {
+      const d = el("div", "item"), row = el("div", "row"), p = parsed[i];
+      const nm = el("span", "name", it.item);
+      String(it.tag || it.tags || "").split(",").map(x => x.trim()).filter(Boolean).forEach(tg => nm.append(el("span", "tag " + tg.toLowerCase().replace(/[^a-z]/g, ""), tg)));
+      row.append(nm, el("span", "fill"));
+      if (p) { const a = el("span", "amts" + (table ? "" : " stack")); p.forEach(x => { const sp = el("span"); if (!table && x.label) sp.append(el("small", "", x.label + " ")); sp.append(x.amt); a.append(sp); }); row.append(a); }
+      else row.append(el("span", "amt", it.price));
+      d.append(row);
+      if (it.description) d.append(el("div", "desc", it.description));
+      box.append(d);
+    });
+    ml.append(box);
+    const a = el("a", "chip", cat); a.href = "#" + id; chips.append(a);
+  });
+  const foot = $("#menu-foot"); foot.replaceChildren();
+  const mimg = info["menu image"] || "";
+  if (mimg) { const b = el("button", "btn btn-ghost", "View the full printed menu"); b.onclick = () => zoom(mimg, name + " menu"); foot.append(b); }
+  const call = el("a", "btn btn-fire", order ? "Order online" : "Call to order " + phone); call.href = order || tel; if (order) { call.target = "_blank"; call.rel = "noopener"; } foot.append(call);
+
+  // gallery
+  const g = toObjects(data.gallery).filter(r => r.image && yes(r.show)), gl = $("#gallery-list"); gl.replaceChildren();
+  g.forEach(r => {
+    const f = el("figure"), i = el("img"); setSrc(i, r.image); i.alt = r.caption || name; i.loading = "lazy"; f.append(i);
+    if (r.caption) f.append(el("figcaption", "", r.caption));
+    f.onclick = () => zoom(r.image, r.caption); gl.append(f);
+  });
+  $("#gallery").hidden = !g.length; $("#nav-gallery").hidden = !g.length;
+}
+
+function zoom(src, cap) { const d = $("#lb"); setSrc(d.querySelector("img"), src); d.querySelector("p").textContent = cap || ""; d.showModal(); }
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") e.target.close(); });
+$("#yr").textContent = new Date().getFullYear();
+
+// highlight the menu chip for the section on screen
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const row = $("#chips");
+  $$(".chip").forEach(c => {
+    const on = c.getAttribute("href") === "#" + e.target.id; c.classList.toggle("on", on);
+    if (on && row.scrollWidth > row.clientWidth) row.scrollTo({ left: c.offsetLeft - row.offsetLeft - 24, behavior: "smooth" });
+  });
+}), { rootMargin: "-45% 0px -50% 0px" });
+// fading edges on the category row show there is more to swipe to
+function chipEdges() { const r = $("#chips"); if (!r) return; r.classList.toggle("at-start", r.scrollLeft < 4); r.classList.toggle("at-end", r.scrollLeft + r.clientWidth >= r.scrollWidth - 4); }
+$("#chips").addEventListener("scroll", chipEdges, { passive: true }); addEventListener("resize", chipEdges);
+
+document.body.classList.add("loading");
+loadAll().then(d => {
+  document.body.classList.remove("loading");
+  if (!d) { $("#notice").hidden = false; $$("#specials,#menu,#gallery,#visit,footer,.hero .cta,#status,.links,.actionbar").forEach(e => e.hidden = true); return; }
+  render(d); $$(".cat").forEach(c => io.observe(c)); chipEdges();
+});
+
+/* ---- rising embers in the hero ---- */
+(function () {
+  const c = document.getElementById("embers"); if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = c.getContext("2d"), hero = c.parentElement; let W, H, dpr, parts = [], running = true, t0 = performance.now();
+  const N = () => Math.round(Math.min(90, W / 14));
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function spawn(burst) {
+    return { x: W * (0.25 + Math.random() * 0.8), y: H + 10 - (burst ? Math.random() * H * 0.5 : 0),
+      vy: -(0.35 + Math.random() * 1.1) * (burst ? 2.2 : 1), vx: (Math.random() - 0.5) * 0.4,
+      r: 0.8 + Math.random() * 2.2, life: 0, max: 220 + Math.random() * 260, hue: 18 + Math.random() * 30, w: Math.random() * 6.28 };
+  }
+  size(); for (let i = 0; i < N() * 1.4; i++) parts.push(spawn(true));   // big burst on load
+  addEventListener("resize", size);
+  new IntersectionObserver(e => { running = e[0].isIntersecting; if (running) requestAnimationFrame(tick); }).observe(hero);
+  function tick(now) {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+    while (parts.length < N()) parts.push(spawn(false));
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life++; p.w += 0.05;
+      p.x += p.vx + Math.sin(p.w) * 0.35; p.y += p.vy; p.vy *= 0.999;
+      const k = p.life / p.max, a = (k < 0.1 ? k * 10 : 1 - k) * (0.6 + Math.random() * 0.4);
+      if (k >= 1 || p.y < -10) { parts.splice(i, 1); continue; }
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, `hsla(${p.hue + 20},100%,75%,${a})`); g.addColorStop(0.35, `hsla(${p.hue},100%,55%,${a * 0.6})`); g.addColorStop(1, "hsla(10,100%,50%,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
