@@ -619,6 +619,42 @@ function render(data) {
     f.onclick = () => zoom(r.image, r.caption); gl.append(f);
   });
   $("#gallery").hidden = !g.length; $("#nav-gallery").hidden = !g.length;
+
+  // details for Google Search and Maps, built from the sheet (nothing typed in here)
+  structuredData(info, data.hours, name, phone, address, links.facebook);
+}
+
+/* Google reads this hidden block to show the restaurant's hours, phone,
+   address and menu in search results. It is rebuilt from the sheet on
+   every visit, so it always matches what the page shows. */
+function structuredData(info, hourRows, name, phone, address, facebook) {
+  if (!name) return;
+  const abs = u => { const s = imgSources(u)[0]; try { return s ? new URL(s, location.href).href : undefined; } catch { return undefined; } };
+  const hhmm = t => { const v = mins(t); return v == null ? null : String(Math.floor(v / 60) % 24).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); };
+  // "123 Main St, Erie, PA 16501" -> street, city, state, zip
+  const parts = address.split(",").map(x => x.trim()).filter(Boolean);
+  const sz = (parts[parts.length - 1] || "").match(/^([A-Za-z]{2})\.?\s+(\d{5}(?:-\d{4})?)$/);
+  const addr = sz && parts.length >= 3
+    ? { "@type": "PostalAddress", streetAddress: parts.slice(0, -2).join(", "), addressLocality: parts[parts.length - 2], addressRegion: sz[1].toUpperCase(), postalCode: sz[2], addressCountry: "US" }
+    : (address || undefined);
+  const hours = toObjects(hourRows || []).map(r => ({ d: DAYS.indexOf((r.day || "").trim().toLowerCase()), o: hhmm(r.open), c: hhmm(r.close) }))
+    .filter(r => r.d >= 0 && r.o && r.c)
+    .map(r => ({ "@type": "OpeningHoursSpecification", dayOfWeek: "https://schema.org/" + DAYS[r.d][0].toUpperCase() + DAYS[r.d].slice(1), opens: r.o, closes: r.c }));
+  const page = location.href.split("#")[0];
+  const data = {
+    "@context": "https://schema.org", "@type": "Restaurant",
+    name, url: page, telephone: phone || undefined, address: addr,
+    description: info.about || undefined,
+    image: abs(info["hero image"]), logo: abs(info.logo),
+    servesCuisine: info.cuisine || "Pizza",
+    hasMenu: page + "#menu",
+    acceptsReservations: false,
+    openingHoursSpecification: hours.length ? hours : undefined,
+    sameAs: facebook ? [facebook] : undefined
+  };
+  let tag = document.getElementById("ld-restaurant");
+  if (!tag) { tag = document.createElement("script"); tag.type = "application/ld+json"; tag.id = "ld-restaurant"; document.head.append(tag); }
+  tag.textContent = JSON.stringify(data);
 }
 
 function zoom(src, cap) { const d = $("#lb"); setSrc(d.querySelector("img"), src); d.querySelector("p").textContent = cap || ""; d.showModal(); }
