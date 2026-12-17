@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b0a">
+<title>Page not found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0a; --line:#2d2623; --text:#f6f1ec; --muted:#b4a9a1; --red:#e3241b;
+  --display:"Bebas Neue",Impact,"Arial Narrow Bold",sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body);display:grid;place-items:center;padding:24px;text-align:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,12vw,5.5rem);line-height:1;margin:0 0 12px;letter-spacing:.02em}
+h1 span{color:var(--red)}
+p{color:var(--muted);margin:0 0 28px;max-width:420px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+a{display:inline-flex;align-items:center;justify-content:center;padding:.85em 1.35em;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid transparent;color:var(--text)}
+a.fire{background:var(--red);color:#fff}
+a.fire:hover{background:#c41d15}
+a.ghost{border-color:#4a3f3a}
+a.ghost:hover{border-color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not <span>found</span></h1>
+  <p>That link doesn't go anywhere. The menu, hours and everything else are on our main page.</p>
+  <div class="btns">
+    <a class="fire" id="menu" href="/#menu">See the menu</a>
+    <a class="ghost" id="home" href="/">Home page</a>
+  </div>
+</main>
+<script>
+/* On a github.io address the site lives in a folder named after the repo
+   (/twisted-toppings/); on its own domain it lives at /. Point the buttons
+   at whichever one this is. */
+(function () {
+  var root = "/";
+  if (/\.github\.io$/i.test(location.hostname)) {
+    var first = location.pathname.split("/")[1];
+    if (first) root = "/" + first + "/";
+  }
+  document.getElementById("home").href = root;
+  document.getElementById("menu").href = root + "#menu";
+})();
+</script>
+</body>
+</html>

@@ -188,6 +188,8 @@ dialog.lb button{position:fixed;top:14px;right:16px;width:44px;height:44px;borde
 .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--card)}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:grayscale(.3) contrast(1.05)}
 
+.menu-note{max-width:640px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:.88rem;line-height:1.5}
+
 footer{padding:36px 0 110px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
 footer .brand{align-items:center;margin-bottom:10px}
 
@@ -265,6 +267,7 @@ footer .brand{align-items:center;margin-bottom:10px}
       <div class="chipbar"><div class="chips" id="chips"></div></div>
       <div class="menu" id="menu-list"></div>
       <div class="menu-foot" id="menu-foot"></div>
+      <p class="menu-note" data-text="menu note" hidden></p>
     </div>
   </section>
 
